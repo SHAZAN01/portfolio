@@ -10,7 +10,8 @@ export const profile = {
   email: "shazanansar@gmail.com",
   resumeUrl: "/resume.pdf", // put your PDF at public/resume.pdf
   photo: "/images/profile.jpg",
-  avatar: "/images/me/avatar.jpg", // circle photo in the top bar and footer
+  avatarHeader: "/images/me/avatar-orange.jpg", // circle photo in the top bar
+  avatarFooter: "/images/me/avatar-green.jpg", // circle photo in the footer
   banner: "/images/banner.jpg", // public/images/banner.jpg (your LinkedIn banner)
   siteUrl: "https://shazan.dev",
 

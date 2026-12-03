@@ -10,7 +10,7 @@ export function Footer() {
         <div className="flex items-center gap-4">
           <span className="grad-ring !p-[2px]">
             <span className="relative block size-14 overflow-hidden rounded-full border-2 border-background">
-              <Image src={profile.avatar} alt="" fill sizes="56px" className="object-cover" />
+              <Image src={profile.avatarFooter} alt="" fill sizes="56px" className="object-cover" />
             </span>
           </span>
           <div>

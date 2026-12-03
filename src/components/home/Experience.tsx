@@ -17,8 +17,8 @@ export function Experience() {
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-12">
-          <div className="grid content-start gap-4 lg:col-span-7">
-            <ol className="reveal card divide-y divide-line overflow-hidden">
+          <div className="lg:col-span-7">
+            <ol className="reveal card divide-y divide-line overflow-hidden lg:h-full">
               {experience.map((r) => (
                 <li key={r.title + r.period} className="p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -33,7 +33,9 @@ export function Experience() {
                 </li>
               ))}
             </ol>
+          </div>
 
+          <div className="grid content-start gap-4 lg:sticky lg:top-20 lg:col-span-5 lg:self-start">
             <ol className="reveal card divide-y divide-line overflow-hidden" style={{ ["--d" as string]: "60ms" }}>
               {education.map((e) => (
                 <li key={e.degree} className="p-6">
@@ -46,9 +48,6 @@ export function Experience() {
                 </li>
               ))}
             </ol>
-          </div>
-
-          <div className="grid content-start gap-4 lg:col-span-5">
             <ul className="reveal card divide-y divide-line overflow-hidden" style={{ ["--d" as string]: "90ms" }}>
               {certifications.map((c) => {
                 const body = (
