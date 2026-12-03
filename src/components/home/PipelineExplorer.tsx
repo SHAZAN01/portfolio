@@ -17,7 +17,7 @@ export function PipelineExplorer() {
           <span className="relative flex size-2.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-60 motion-reduce:hidden" /><span className="relative inline-flex size-2.5 rounded-full bg-green" /></span>
           <div>
             <p className="font-semibold leading-tight">Pipelines</p>
-            <p className="text-xs text-dim">How each result was produced</p>
+            <p className="text-xs text-dim">From raw data to the final test</p>
           </div>
         </div>
         <Tabs.List aria-label="Pipelines" className="-mx-1 flex gap-1 overflow-x-auto rounded-full border border-line bg-card-2 p-1">
@@ -90,7 +90,7 @@ export function PipelineExplorer() {
             <div className="col-span-3 flex flex-col justify-between gap-3 bg-card p-5 sm:p-6 lg:col-span-1">
               <p className="text-[15px]"><span className="font-semibold">Outcome.</span> <span className="text-dim">{p.outcome}</span></p>
               <Link href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} className="link inline-flex items-center gap-1 text-sm font-medium">
-                {p.href.startsWith("http") ? "View the code" : "Read the case study"} <ArrowUpRight className="size-4" aria-hidden />
+                {p.href.startsWith("http") ? "View the code" : p.href.startsWith("/#") ? "See the paper" : "Read the case study"} <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
           </div>

@@ -1,62 +1,84 @@
 // Publications, thesis, active projects, mentoring.
 // status drives the badge: be precise, never upgrade a status early.
 
-export type PubStatus = "published" | "to-appear" | "under-review" | "in-progress";
+export type PubGroup = "published" | "manuscript";
 
 export type Publication = {
   id: string;
+  group: PubGroup;
   title: string;
-  authors: string[];
-  venue: string;
+  authors: string;
+  venue: string; // short venue line shown on the card
   year: number;
-  status: PubStatus;
-  statusNote?: string;
-  summary: string;
-  url?: string; // add DOI / ACL Anthology / Springer link once live
-  project?: string; // slug of related case study
-};
-
-export const statusLabel: Record<PubStatus, string> = {
-  published: "Published",
-  "to-appear": "Accepted, to appear",
-  "under-review": "Under review",
-  "in-progress": "In progress",
+  role?: string;
+  findings: string[]; // plain-language highlights, 1–2 lines each
+  stat?: { value: string; label: string }; // headline number for cards without a photo
+  photo?: string;
+  url?: string; // add DOI / proceedings link once live
+  project?: string; // slug of a case study
 };
 
 export const publications: Publication[] = [
   {
     id: "icai-2026",
-    title:
-      "Large Language Model-Based Automatic Post-Editing for Test-Time Domain Adaptation in Neural Machine Translation",
-    authors: ["Shazan Ansar Mohammed", "Benyamin Ahmadnia", "Sahar Hooshmand", "Li Zhou"],
-    venue: "ICAI 2026, 9th International Conference on Applied Informatics (Springer CCIS)",
+    group: "published",
+    title: "Large Language Model-Based Automatic Post-Editing for Test-Time Domain Adaptation in Neural Machine Translation",
+    authors: "B. Ahmadnia, S. A. Mohammed, S. Hooshmand, L. Zhou",
+    venue: "ICAI 2026 · Springer CCIS · Accepted",
     year: 2026,
-    status: "to-appear",
-    summary:
-      "Keep the translation model frozen, let it draft, and have an LLM edit the draft for the target domain. No retraining. Across four domains this recovered 87–92% of the gain of a fully fine-tuned model.",
+    findings: ["A frozen translation model plus an LLM editor recovered 87–92% of full fine-tuning's gain, with no retraining."],
+    photo: "/images/research/icai.jpg",
     project: "llm-post-editing",
   },
   {
-    id: "jucs-2026",
-    title: "Large Language Models for Neural Machine Translation: An Evidence-Graded Survey of Methods, Evaluation, and Deployment",
-    authors: ["Benyamin Ahmadnia", "Sumaiya Shaikh", "Bibek Poudel", "Shazan Ansar Mohammed"],
-    venue: "Journal of Universal Computer Science (J.UCS)",
-    year: 2026,
-    status: "under-review",
-    statusNote: "Third review round",
-    summary:
-      "Grades, rather than catalogs, the evidence that LLMs match dedicated NMT systems: 40 sources, 27 primary studies, an A/B/C appraisal scheme, and a six-threat validity audit.",
+    id: "ranlp-2025",
+    group: "published",
+    title: "Advancing Clinical Translation in Nepali through Fine-Tuned Multilingual Models",
+    authors: "B. Ahmadnia, S. Shaikh, B. Poudel, S. A. Mohammed, S. Hooshmand",
+    venue: "RANLP 2025 · pp. 48–56",
+    year: 2025,
+    findings: ["On a 70,000-pair medical corpus, NLLB-200 beat mBART across six metrics and hallucinated less on clinical text."],
+    photo: "/images/research/ranlp.jpg",
+    project: "clinical-translation",
   },
   {
-    id: "ranlp-2025",
-    title: "Advancing Clinical Translation in Nepali through Fine-Tuned Multilingual Models",
-    authors: ["Benyamin Ahmadnia", "Sumaiya Shaikh", "Bibek Poudel", "Shazan Ansar", "Sahar Hooshmand"],
-    venue: "RANLP 2025, Recent Advances in Natural Language Processing",
-    year: 2025,
-    status: "published",
-    summary:
-      "A domain-adapted English–Nepali medical translation pipeline comparing fine-tuned mBART and NLLB-200 across BLEU, chrF++, METEOR, BERTScore, COMET, and perplexity. NLLB-200 was more accurate and hallucinated less in clinical text.",
-    project: "clinical-translation",
+    id: "trace-mt",
+    group: "manuscript",
+    title: "TRACE-MT: Counterfactual Attribution of Retrieval-Augmented Machine Translation",
+    authors: "S. A. Mohammed, B. Ahmadnia",
+    venue: "Northern European Journal of Language Technology",
+    year: 2026,
+    role: "First and corresponding author · M.S. thesis",
+    stat: { value: "63,000", label: "LLM generations scored" },
+    findings: [
+      "Correctly paired examples added almost nothing over matched target-language text (+0.03 and +0.17 COMET-22).",
+      "Breaking the pairing cost 0.92–1.26 points: the benefit and the harm are different quantities.",
+    ],
+  },
+  {
+    id: "helps-harms",
+    group: "manuscript",
+    title: "When LLM Post-Editing Helps and Harms",
+    authors: "S. A. Mohammed, B. Ahmadnia",
+    venue: "ICNLP 2027",
+    year: 2026,
+    role: "First author · Norris Research Program",
+    stat: { value: "24,288", label: "outputs evaluated" },
+    findings: [
+      "GPT-4o Mini improved English–Tagalog and English–Spanish translation in all 12 conditions.",
+      "Llama 3 8B degraded 20.9% of strong drafts. Preserving good drafts, not editing more, separated helpful from harmful editors.",
+    ],
+  },
+  {
+    id: "jucs",
+    group: "manuscript",
+    title: "Large Language Models for Neural Machine Translation: An Evidence-Graded Survey of Methods, Evaluation, and Deployment",
+    authors: "B. Ahmadnia, S. Shaikh, B. Poudel, S. A. Mohammed",
+    venue: "Journal of Universal Computer Science (J.UCS)",
+    year: 2026,
+    role: "Led evidence extraction",
+    photo: "/images/research/jucs.jpg",
+    findings: ["Graded 27 primary studies across a 40-source corpus under a pre-specified A/B/C evidence scheme."],
   },
 ];
 

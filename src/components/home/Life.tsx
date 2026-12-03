@@ -2,7 +2,7 @@ import { BookOpen, Mountain, Coffee, Plane, Clapperboard, Languages } from "luci
 import { interests } from "@/content/life";
 import { photosIn } from "@/lib/photos";
 import { profile } from "@/content/profile";
-import { PhotoRing } from "./PhotoRing";
+import { PhotoWall } from "./PhotoWall";
 
 function TennisBall({ className }: { className?: string }) {
   return (
@@ -34,7 +34,7 @@ export function Life() {
         </div>
 
         {photos.length > 2 && (
-          <div className="reveal mt-6"><PhotoRing photos={photos} /></div>
+          <div className="reveal mt-8"><PhotoWall photos={photos} /></div>
         )}
 
         <p className="reveal mt-5 flex items-center gap-2 text-sm text-dim">

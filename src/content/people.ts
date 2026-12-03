@@ -3,7 +3,7 @@
 export type Person = { name: string; role: string; org: string; work: string[]; hue: [string, string] };
 
 export const collaborators: Person[] = [
-  { name: "Dr. Benyamin Ahmadnia", role: "Research advisor · Thesis chair", org: "CSUDH", work: ["ICAI 2026", "J.UCS survey", "RANLP 2025", "Norris grant"], hue: ["#2997ff", "#a855f7"] },
+  { name: "Dr. Benyamin Ahmadnia", role: "AURELIS Lab Director · Advisor", org: "CSUDH", work: ["ICAI 2026", "RANLP 2025", "TRACE-MT", "Norris grant", "J.UCS"], hue: ["#2997ff", "#a855f7"] },
   { name: "Dr. Sahar Hooshmand", role: "Co-author · Thesis committee", org: "CSUDH", work: ["ICAI 2026", "RANLP 2025", "TRACE-MT"], hue: ["#ec4899", "#ff9f0a"] },
   { name: "Dr. Marsa Rayani", role: "Thesis committee", org: "CSUDH", work: ["TRACE-MT"], hue: ["#30d158", "#64d2ff"] },
   { name: "Dr. Li Zhou", role: "Co-author", org: "Harvard Medical School", work: ["ICAI 2026"], hue: ["#ff375f", "#bf5af2"] },

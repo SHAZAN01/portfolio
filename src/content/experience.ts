@@ -9,42 +9,37 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    org: "California State University, Dominguez Hills",
-    title: "Graduate Research Assistant, NLP and machine translation",
+    org: "AURELIS Lab · California State University, Dominguez Hills",
+    title: "Graduate Research Assistant",
     period: "Jan 2026 – present",
     current: true,
     points: [
-      "LLM post-editing for test-time domain adaptation: 87–92% of fine-tuning quality with no retraining (ICAI 2026).",
-      "Evidence-graded survey on LLMs in neural machine translation, under review at J.UCS.",
-      "Norris-funded study of LLM post-editing for Tagalog and Spanish.",
-      "Mentorship of three undergraduate NMT researchers.",
+      "Held-out evaluation of LLM post-editing for Tagalog and Spanish: 24,288 outputs, Holm-corrected tests (Norris Research Program).",
+      "Counterfactual study of retrieval-augmented MT across 63,000 generations (TRACE-MT thesis).",
+      "Evidence extraction for the J.UCS survey; co-author of the ICAI 2026 paper.",
+      "Research mentor to three undergraduate machine-translation researchers.",
     ],
   },
   {
     org: "California State University, Dominguez Hills",
-    title: "Research Assistant, clinical NLP",
+    title: "Research Assistant, Clinical NLP",
     period: "Feb 2025 – Aug 2025",
     points: [
-      "Medical-domain English–Nepali translation pipeline with fine-tuned mBART and NLLB-200 in PyTorch.",
-      "Domain-specific parallel corpus of 70k+ entries, curated and cleaned.",
-      "Six-metric evaluation, error profiling, and an ethics review for clinical use.",
-      "Published at RANLP 2025.",
+      "English–Nepali medical corpus of 70,000+ sentence pairs; mBART and NLLB-200 fine-tuned on A100 GPUs.",
+      "Six-metric evaluation suite and error analysis of omissions, terminology and clinical meaning (RANLP 2025).",
     ],
   },
   {
     org: "Code for India Foundation",
-    title: "Data Science in AI & ML Intern",
+    title: "Data Science (AI & ML) Intern",
     period: "Mar 2023 – Nov 2023",
     points: [
-      "Sentiment analysis models, trained and evaluated.",
-      "EDA workflows surfacing trends, anomalies, and data quality issues.",
-      "Automated preprocessing pipelines and stakeholder reporting.",
+      "Built and evaluated sentiment-analysis models for an early ed-tech team, and taught undergraduate students.",
     ],
   },
-  {
-    org: "Mahatma Gandhi Institute of Technology, Hyderabad",
-    title: "Program Manager, Idea Incubator (R&D)",
-    period: "Undergraduate",
-    points: ["Program leadership for the student R&D incubator."],
-  },
+];
+
+export const education = [
+  { degree: "M.S. Computer Science", school: "California State University, Dominguez Hills", period: "Aug 2024 – May 2027", note: "GPA 4.0 · Advisor: Dr. Benyamin Ahmadnia" },
+  { degree: "B.Tech. Mechanical Engineering", school: "Mahatma Gandhi Institute of Technology, Hyderabad", period: "2019 – 2023", note: "Program Manager, Idea Incubator (student R&D)" },
 ];

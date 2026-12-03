@@ -11,9 +11,9 @@ import { SocialIcon } from "./SocialIcon";
 import { profile } from "@/content/profile";
 
 const links = [
-  { id: "results", label: "Results" },
-  { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
+  { id: "pipelines", label: "Pipelines" },
+  { id: "projects", label: "Projects" },
   { id: "people", label: "People" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },

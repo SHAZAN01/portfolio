@@ -6,12 +6,10 @@ import { DataFieldLazy } from "@/components/three/DataFieldLazy";
 import { HeroPhotos } from "./HeroPhotos";
 
 export function Hero() {
-  const portrait = asset(profile.photo, "/images/profile.jpg");
-  const second = asset("/images/me/portrait.jpg", "");
   const shots = [
-    { src: portrait, alt: "Portrait of Shazan Ansar Mohammed", position: "50% 30%" },
-    ...(second ? [{ src: second, alt: "Shazan Ansar Mohammed", position: "50% 25%" }] : []),
-  ];
+    { src: asset("/images/me/portrait.jpg", profile.photo), alt: "Portrait of Shazan Ansar Mohammed", position: "50% 25%" },
+    { src: asset("/images/me/hero-california.jpg", ""), alt: "Shazan Ansar Mohammed", position: "50% 30%" },
+  ].filter((s) => s.src);
   return (
     <section id="top" className="relative isolate overflow-hidden">
       {/* 3D liquid orb behind the portrait */}
@@ -27,7 +25,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-70 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-green" />
             </span>
-            Open to roles · Summer &amp; Fall 2027
+            Graduate Researcher · AURELIS Lab
           </p>
 
           <h1 className="enter display mt-6 text-[clamp(2.7rem,6.2vw,5.2rem)]" style={{ ["--d" as string]: "80ms" }}>
@@ -46,10 +44,10 @@ export function Hero() {
               {profile.headline}
             </p>
           )}
-          <p className="enter mt-4 max-w-[58ch] text-[17px] leading-relaxed text-dim" style={{ ["--d" as string]: "280ms" }}>{profile.bio}</p>
+          <p className="enter mt-4 max-w-[50ch] text-[17px] leading-relaxed text-dim" style={{ ["--d" as string]: "280ms" }}>{profile.bio}</p>
 
           <div className="enter mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "340ms" }}>
-            <a href="#results" className="btn btn-primary">See the results</a>
+            <a href="#research" className="btn btn-primary">See the research</a>
             <a href="#contact" className="btn btn-ghost">Get in touch</a>
           </div>
 

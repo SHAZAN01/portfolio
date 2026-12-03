@@ -1,7 +1,7 @@
 import { Hero } from "@/components/home/Hero";
-import { Results } from "@/components/home/Results";
-import { Flagship } from "@/components/home/Flagship";
 import { Research } from "@/components/home/Research";
+import { Pipelines } from "@/components/home/Pipelines";
+import { Flagship } from "@/components/home/Flagship";
 import { People } from "@/components/home/People";
 import { Skills } from "@/components/home/Skills";
 import { Experience } from "@/components/home/Experience";
@@ -15,9 +15,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Results />
-      <Flagship />
       <Research />
+      <Pipelines />
+      <Flagship />
       <People banner={profile.banner} mentorPhoto={mentor || undefined} />
       <Skills />
       <Experience />

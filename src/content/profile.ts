@@ -15,7 +15,7 @@ export const profile = {
 
   roles: ["Data Scientist", "AI Architect", "Data Engineer"],
   headline: "",
-  bio: "Data scientist specializing in NLP and large language models, with a data engineer's discipline for pipelines and an architect's eye for systems. Published research on LLM-based machine translation at RANLP 2025 and ICAI 2026.",
+  bio: "Data scientist and NLP researcher at the AURELIS Lab, CSUDH. Large-scale LLM evaluation for machine translation: retrieval, post-editing, and the statistics that separate real gains from noise. Published at RANLP 2025 and ICAI 2026.",
 
   intro: [
     "Data scientist and data engineer working where pipelines, models, and language meet.",
@@ -34,7 +34,7 @@ export const profile = {
 
   availability: {
     open: true,
-    summary: "Seeking Data Scientist and Data Engineer internships for Summer and Fall 2027.",
+    summary: "Open to data science, ML and data engineering roles.",
     alsoOpenTo: "Early-stage startups, founding-engineer conversations, and research collaborations.",
   },
 
@@ -55,9 +55,9 @@ export const profile = {
   },
 
   education: {
-    degree: "M.S. Computer Science (Software Engineering track)",
+    degree: "M.S. Computer Science",
     school: "California State University, Dominguez Hills",
-    period: "2024 – present",
+    period: "Aug 2024 – May 2027",
     gpa: "4.0",
   },
 

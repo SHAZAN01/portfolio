@@ -1,14 +1,7 @@
 "use client";
 
 import * as Tabs from "@radix-ui/react-tabs";
-import { Check } from "lucide-react";
-import { roleSkills, skillCount } from "@/content/skills";
-
-const LEVELS = [
-  { key: "advanced", label: "Advanced", dot: "grad-bg" },
-  { key: "core", label: "Core", dot: "bg-blue" },
-  { key: "foundations", label: "Foundations", dot: "bg-faint" },
-] as const;
+import { domains, skillCount } from "@/content/skills";
 
 export function Skills() {
   return (
@@ -17,36 +10,29 @@ export function Skills() {
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Skills</p>
-            <h2 id="skills-title" className="h-section mt-3">Built for <span className="grad-text grad-aurora">three roles.</span></h2>
+            <h2 id="skills-title" className="h-section mt-3">The <span className="grad-text grad-aurora">toolkit.</span></h2>
           </div>
-          <p className="lede">{skillCount} skills, organized by role, from advanced to foundational.</p>
+          <p className="lede">{skillCount} tools and methods across research, data and production engineering.</p>
         </div>
 
-        <Tabs.Root defaultValue="ds" className="reveal card mt-10 overflow-hidden">
-          <Tabs.List aria-label="Role" className="grid grid-cols-3 gap-1 border-b border-line p-2 sm:flex">
-            {roleSkills.map((r) => (
-              <Tabs.Trigger key={r.key} value={r.key}
-                className="rounded-full px-2 py-2 text-[13px] font-semibold text-dim transition-colors hover:text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background sm:px-5 sm:text-[15px]">
-                {r.role}
+        <Tabs.Root defaultValue={domains[0].key} className="reveal card mt-10 overflow-hidden">
+          <Tabs.List aria-label="Skill domains" className="flex gap-1 overflow-x-auto border-b border-line p-2 [scrollbar-width:none]">
+            {domains.map((d) => (
+              <Tabs.Trigger key={d.key} value={d.key}
+                className="press shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold text-dim transition-colors hover:text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background sm:text-[15px]">
+                {d.title}
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-          {roleSkills.map((r) => (
-            <Tabs.Content key={r.key} value={r.key} className="panel-in p-6 outline-none sm:p-8">
-              <p className="text-lg font-semibold tracking-tight">{r.summary}</p>
-              <div className="mt-6 grid gap-8 md:grid-cols-3">
-                {LEVELS.map((l) => (
-                  <div key={l.key}>
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-dim">
-                      <span className={`size-2 rounded-full ${l.dot}`} aria-hidden />{l.label}
-                    </p>
-                    <ul className="skill-list mt-4 space-y-2.5">
-                      {r[l.key].map((s) => (
-                        <li key={s} className="flex items-start gap-2.5 text-[15px]">
-                          <Check className={`mt-0.5 size-4 shrink-0 ${l.key === "advanced" ? "text-violet" : l.key === "core" ? "text-blue" : "text-faint"}`} aria-hidden />
-                          {s}
-                        </li>
-                      ))}
+          {domains.map((d) => (
+            <Tabs.Content key={d.key} value={d.key} className="panel-in p-6 outline-none sm:p-8">
+              <p className="text-lg font-semibold tracking-tight">{d.summary}</p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {d.groups.map((g) => (
+                  <div key={g.label}>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-dim">{g.label}</p>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {g.items.map((s) => <li key={s} className="chip text-[13px]">{s}</li>)}
                     </ul>
                   </div>
                 ))}

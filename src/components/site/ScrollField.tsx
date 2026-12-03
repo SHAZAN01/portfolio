@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 // Section → palette. The background crossfades as each section takes the screen.
 const PALETTE: Record<string, [string, string, string]> = {
   top: ["#2997ff", "#a855f7", "#ec4899"],
-  results: ["#22d3ee", "#2997ff", "#6366f1"],
+  pipelines: ["#22d3ee", "#2997ff", "#6366f1"],
   projects: ["#ff375f", "#ff9f0a", "#a855f7"],
   research: ["#a855f7", "#ec4899", "#2997ff"],
   people: ["#ff375f", "#ff9f0a", "#ec4899"],

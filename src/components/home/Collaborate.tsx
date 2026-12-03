@@ -5,11 +5,21 @@ import { SocialIcon } from "@/components/site/SocialIcon";
 import { ContactForm } from "./ContactForm";
 
 const intents = [
-  { label: "Data Scientist roles", text: "Data science, AI architecture, or data engineering.", topic: "Job or internship" },
-  { label: "Founding engineer", text: "Early-stage team with data and AI at the core.", topic: "Founding engineer role" },
-  { label: "Co-founder chat", text: "An idea that needs a technical partner.", topic: "Co-founder conversation" },
-  { label: "Research", text: "NMT, LLM evaluation, low-resource languages.", topic: "Research collaboration" },
+  { label: "Hiring", text: "Data science, ML, or data engineering roles.", topic: "Job or internship", tennis: false },
+  { label: "Founding engineer", text: "Early-stage team with data and AI at the core.", topic: "Founding engineer role", tennis: false },
+  { label: "Co-founder chat", text: "An idea that needs a technical partner.", topic: "Co-founder conversation", tennis: false },
+  { label: "Research", text: "LLM evaluation, machine translation, low-resource languages.", topic: "Research collaboration", tennis: false },
+  { label: "Tennis rally", text: "Up for a practice session? Always looking for a hitting partner.", topic: "Tennis rally", tennis: true },
 ];
+
+function Ball() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+      <circle cx="12" cy="12" r="10" fill="#d4f53c" />
+      <path d="M4.5 5.5c3.2 3.4 3.2 9.6 0 13M19.5 5.5c-3.2 3.4-3.2 9.6 0 13" fill="none" stroke="#fff" strokeWidth="1.6" />
+    </svg>
+  );
+}
 
 export function Collaborate() {
   const choose = (topic: string) => {
@@ -25,15 +35,16 @@ export function Collaborate() {
           <h2 id="contact-title" className="display mx-auto mt-3 max-w-[14ch] text-[clamp(2.8rem,7.5vw,6rem)]">
             Let&apos;s <span className="grad-text">talk.</span>
           </h2>
-          <p className="lede mx-auto mt-5 text-center">Hiring a data scientist, building a startup, or working on language AI?</p>
+          <p className="lede mx-auto mt-5 text-center">Hiring, building a startup, working on language AI, or looking for a tennis rally?</p>
         </div>
 
-        <ul className="mt-10 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
           {intents.map((x) => (
-            <li key={x.topic}>
-              <button onClick={() => choose(x.topic)} className="grad-border card-sm h-full w-full p-5 text-left transition-transform hover:-translate-y-0.5">
-                <span className="block text-lg font-bold tracking-tight">{x.label}</span>
-                <span className="mt-1 block text-sm text-dim">{x.text}</span>
+            <li key={x.topic} className={x.tennis ? "col-span-2 sm:col-span-1" : ""}>
+              <button onClick={() => choose(x.topic)}
+                className={`press grad-border card-sm h-full w-full p-4 text-left transition-transform hover:-translate-y-0.5 sm:p-5 ${x.tennis ? "tennis-card" : ""}`}>
+                <span className="flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg">{x.tennis && <Ball />}{x.label}</span>
+                <span className="mt-1 hidden text-sm text-dim sm:block">{x.text}</span>
               </button>
             </li>
           ))}
