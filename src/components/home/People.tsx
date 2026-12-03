@@ -18,7 +18,7 @@ export function People({ banner, mentorPhoto }: { banner: string; mentorPhoto?: 
             <p className="eyebrow">People</p>
             <h2 id="people-title" className="h-section mt-3">Built with <span className="grad-text grad-sunset">great people.</span></h2>
           </div>
-          <p className="lede">Advisors, co-authors, and the researchers I mentor.</p>
+          <p className="lede">Advisors, co-authors and mentees.</p>
         </div>
 
         <Tilt className="reveal mt-10 hidden sm:block" max={4}>

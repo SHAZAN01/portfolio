@@ -48,7 +48,7 @@ export const publications: Publication[] = [
     authors: "S. A. Mohammed, B. Ahmadnia",
     venue: "Northern European Journal of Language Technology",
     year: 2026,
-    role: "First and corresponding author · M.S. thesis",
+    role: "M.S. thesis · AURELIS Lab",
     stat: { value: "63,000", label: "LLM generations scored" },
     findings: [
       "Correctly paired examples added almost nothing over matched target-language text (+0.03 and +0.17 COMET-22).",
@@ -62,7 +62,7 @@ export const publications: Publication[] = [
     authors: "S. A. Mohammed, B. Ahmadnia",
     venue: "ICNLP 2027",
     year: 2026,
-    role: "First author · Norris Research Program",
+    role: "Norris Research Program · AURELIS Lab",
     stat: { value: "24,288", label: "outputs evaluated" },
     findings: [
       "GPT-4o Mini improved English–Tagalog and English–Spanish translation in all 12 conditions.",

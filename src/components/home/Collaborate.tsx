@@ -42,7 +42,7 @@ export function Collaborate() {
           {intents.map((x) => (
             <li key={x.topic} className={x.tennis ? "col-span-2 sm:col-span-1" : ""}>
               <button onClick={() => choose(x.topic)}
-                className={`press grad-border card-sm h-full w-full p-4 text-left transition-transform hover:-translate-y-0.5 sm:p-5 ${x.tennis ? "tennis-card" : ""}`}>
+                className={`press grad-border card-sm flex h-full w-full flex-col items-start justify-start p-4 text-left transition-transform hover:-translate-y-0.5 sm:p-5 ${x.tennis ? "tennis-card" : ""}`}>
                 <span className="flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg">{x.tennis && <Ball />}{x.label}</span>
                 <span className="mt-1 hidden text-sm text-dim sm:block">{x.text}</span>
               </button>
