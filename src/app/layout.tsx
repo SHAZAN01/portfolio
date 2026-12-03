@@ -12,7 +12,7 @@ import { ScrollField } from "@/components/site/ScrollField";
 import { profile } from "@/content/profile";
 
 const description =
-  "Shazan Ansar Mohammed: data science, data engineering, and NLP research on machine translation with large language models.";
+  "Shazan Ansar Mohammed: language models, machine learning and data systems, with peer-reviewed research on LLMs for machine translation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),

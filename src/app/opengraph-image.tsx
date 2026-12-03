@@ -13,9 +13,9 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>Shazan Ansar</div>
           <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -4, lineHeight: 1, backgroundImage: "linear-gradient(100deg,#2997ff,#a855f7,#ec4899,#ff9f0a)", backgroundClip: "text", color: "transparent" }}>Mohammed.</div>
-          <div style={{ fontSize: 34, marginTop: 28, color: "#a1a1a6" }}>Data engineer and NLP researcher. 3 papers on LLMs and translation.</div>
+          <div style={{ fontSize: 34, marginTop: 28, color: "#a1a1a6" }}>Language models, machine learning and data systems.</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#30d158" }}><div style={{ width: 14, height: 14, borderRadius: 14, background: "#30d158" }} />AURELIS Lab · CSUDH</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#30d158" }}><div style={{ width: 14, height: 14, borderRadius: 14, background: "#30d158" }} />Published at ICAI 2026 and RANLP 2025</div>
       </div>
     ),
     size

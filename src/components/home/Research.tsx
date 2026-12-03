@@ -61,7 +61,14 @@ function Manuscript({ p, i }: { p: Publication; i: number }) {
       <article className="card flex h-full flex-col overflow-hidden">
         <div className="relative aspect-[16/9] overflow-hidden bg-card-2">
           {photo ? (
-            <Image src={photo} alt="" fill sizes="(min-width:1024px) 360px, 86vw" className="object-cover object-top" />
+            <>
+              <Image src={photo} alt={`First page of ${p.title}`} fill sizes="(min-width:1024px) 400px, 86vw" className="object-cover object-top" />
+              {p.stat && (
+                <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                  {p.stat.value} {p.stat.label}
+                </span>
+              )}
+            </>
           ) : (
             <>
               <div aria-hidden className="absolute inset-0 opacity-80" style={{ background: STAT_BG[i % STAT_BG.length] }} />
@@ -99,12 +106,9 @@ export function Research() {
   return (
     <section id="research" className="section" aria-labelledby="research-title">
       <div className="wrap">
-        <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">Research · AURELIS Lab</p>
-            <h2 id="research-title" className="h-section mt-3">Published <span className="grad-text grad-violet">work.</span></h2>
-          </div>
-          <p className="lede">Large language models for machine translation, measured with care.</p>
+        <div className="reveal">
+          <p className="eyebrow">Research</p>
+          <h2 id="research-title" className="h-section mt-3">Published <span className="grad-text grad-violet">work.</span></h2>
         </div>
 
         <ul className="m-scroll mt-10 grid gap-4 lg:grid-cols-2">

@@ -374,20 +374,21 @@ body {
   section:not(#contact):not(#top) .lede { display: none; }
 }
 
-/* ── Life: polaroid wall ───────────────────────────────────────── */
+/* ── Life: drifting photo columns ──────────────────────────────── */
 #life { overflow-x: clip; }
-.wall { margin-inline: calc(50% - 50vw); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.wall-track { display: flex; width: max-content; padding-block: 12px; animation: wall 70s linear infinite; }
-.wall-track > li { padding-right: 20px; }
-.wall-reverse { animation-direction: reverse; animation-duration: 80s; }
-.wall-row:hover .wall-track, .wall-row:focus-within .wall-track { animation-play-state: paused; }
-@keyframes wall { to { transform: translateX(-50%); } }
-.polaroid { display: block; width: 150px; padding: 8px 8px 6px; background: #fff; border-radius: 10px;
-  box-shadow: 0 12px 30px -14px rgba(0,0,0,.5); transform: rotate(var(--r, 0deg));
-  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; cursor: zoom-in; }
-@media (min-width: 640px) { .polaroid { width: 210px; padding: 10px 10px 8px; } }
-.polaroid:hover, .polaroid:focus-visible { transform: rotate(0deg) translateY(-8px) scale(1.05); box-shadow: 0 24px 44px -16px rgba(0,0,0,.6); }
-@media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } .wall-row { overflow-x: auto; } }
+.cols-stage { --p: 0; position: relative; height: clamp(460px, 62vw, 720px); overflow: hidden; border-radius: 28px;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+.cols-grid { display: grid; gap: 12px; height: 100%; }
+@media (min-width: 640px) { .cols-grid { gap: 16px; } }
+.cols-col { display: flex; flex-direction: column; gap: 12px; will-change: transform;
+  transform: translate3d(0, calc(-22% + var(--p) * var(--drift) * 16%), 0); }
+@media (min-width: 640px) { .cols-col { gap: 16px; } }
+.cols-photo { display: block; width: 100%; overflow: hidden; border-radius: 18px; background: var(--card-2);
+  box-shadow: 0 20px 40px -24px rgba(0,0,0,.55); outline-offset: 3px; }
+.cols-photo img { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .6s ease; filter: saturate(.92); }
+.cols-photo:hover img, .cols-photo:focus-visible img { transform: scale(1.06); filter: saturate(1.08); }
+@media (prefers-reduced-motion: reduce) { .cols-col { transform: translate3d(0, -12%, 0); } .cols-photo img { transition: none; } }
 
 /* tennis intent */
 .tennis-card { background: linear-gradient(135deg, color-mix(in oklab, #d4f53c 16%, var(--card)), var(--card) 70%); }

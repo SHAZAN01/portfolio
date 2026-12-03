@@ -48,8 +48,9 @@ export const publications: Publication[] = [
     authors: "S. A. Mohammed, B. Ahmadnia",
     venue: "Northern European Journal of Language Technology",
     year: 2026,
-    role: "M.S. thesis · AURELIS Lab",
+    role: "M.S. thesis",
     stat: { value: "63,000", label: "LLM generations scored" },
+    photo: "/images/research/trace.jpg",
     findings: [
       "Correctly paired examples added almost nothing over matched target-language text (+0.03 and +0.17 COMET-22).",
       "Breaking the pairing cost 0.92–1.26 points: the benefit and the harm are different quantities.",
@@ -62,8 +63,9 @@ export const publications: Publication[] = [
     authors: "S. A. Mohammed, B. Ahmadnia",
     venue: "ICNLP 2027",
     year: 2026,
-    role: "Norris Research Program · AURELIS Lab",
+    role: "Norris Research Program",
     stat: { value: "24,288", label: "outputs evaluated" },
+    photo: "/images/research/ape.jpg",
     findings: [
       "GPT-4o Mini improved English–Tagalog and English–Spanish translation in all 12 conditions.",
       "Llama 3 8B degraded 20.9% of strong drafts. Preserving good drafts, not editing more, separated helpful from harmful editors.",

@@ -1,7 +1,7 @@
 // Six flagship projects on the homepage. One line each, a result, a link.
 export type Flagship = {
   title: string;
-  role: "Data Science" | "AI Architecture" | "Data Engineering";
+  role: "LLMs & NLP" | "Machine Learning" | "Data Engineering";
   line: string;
   result: string;
   stack: string[];
@@ -11,7 +11,7 @@ export type Flagship = {
 export const flagship: Flagship[] = [
   {
     title: "LLM Post-Editing for Domain Adaptation",
-    role: "AI Architecture",
+    role: "LLMs & NLP",
     line: "A frozen translation model drafts; an LLM adapts the draft to the target domain at inference time.",
     result: "87–92% of fine-tuning quality, zero retraining",
     stack: ["LLMs", "NMT", "Evaluation"],
@@ -19,7 +19,7 @@ export const flagship: Flagship[] = [
   },
   {
     title: "Clinical Machine Translation",
-    role: "Data Science",
+    role: "LLMs & NLP",
     line: "Fine-tuned mBART and NLLB-200 for English–Nepali medical text, evaluated on six metrics with an ethics review.",
     result: "70k+ sentence corpus · RANLP 2025",
     stack: ["PyTorch", "Hugging Face", "COMET"],
@@ -27,7 +27,7 @@ export const flagship: Flagship[] = [
   },
   {
     title: "Reinforcement Learning for Routing",
-    role: "Data Science",
+    role: "Machine Learning",
     line: "Reproduced Google Brain's pointer-network approach to the travelling salesman problem on an A100.",
     result: "1.6% from optimal; critic baseline halved the gap",
     stack: ["PyTorch", "RL", "A100"],
@@ -36,14 +36,14 @@ export const flagship: Flagship[] = [
   {
     title: "Real-Time Capital-Markets Platform",
     role: "Data Engineering",
-    line: "Live market data streamed through Kafka into a medallion lakehouse that produces positions and PnL.",
+    line: "Live market data streamed through Kafka into a medallion lakehouse, with schema enforcement and late-event handling.",
     result: "40% lower data latency · ~30% fewer pipeline failures",
     stack: ["Kafka", "DuckDB", "FastAPI"],
     href: "https://github.com/SHAZAN01/medallion-capital-markets",
   },
   {
     title: "Transformer Architecture Study",
-    role: "Data Science",
+    role: "Machine Learning",
     line: "Controlled ablation of feed-forward designs in a GPT model: width, activation, and gating.",
     result: "Width beat activation; SwiGLU most parameter-efficient",
     stack: ["PyTorch", "GPT", "Ablations"],
@@ -51,8 +51,8 @@ export const flagship: Flagship[] = [
   },
   {
     title: "RAG Analytics Assistant",
-    role: "AI Architecture",
-    line: "Grounded question-answering over business data with filtered retrieval, routing, and caching.",
+    role: "LLMs & NLP",
+    line: "Grounded question-answering over business data, with caching, retrieval filtering and adaptive model routing.",
     result: "35% lower latency at controlled per-query cost",
     stack: ["RAG", "Embeddings", "Caching"],
     href: "/projects/rag-analytics-assistant",

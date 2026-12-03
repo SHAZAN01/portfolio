@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { flagship } from "@/content/flagship";
 import { allProjectItems } from "./Projects";
 
-const ROLE_COLOR: Record<string, string> = { "Data Science": "#ec4899", "AI Architecture": "#a855f7", "Data Engineering": "#2997ff" };
+const ROLE_COLOR: Record<string, string> = { "LLMs & NLP": "#a855f7", "Machine Learning": "#ec4899", "Data Engineering": "#2997ff" };
 
 export function Flagship() {
   const total = allProjectItems().length;

@@ -4,6 +4,7 @@ import { certifications } from "@/content/certifications";
 import { CertLogo } from "./CertLogo";
 import { asset } from "@/lib/photos";
 import { Tilt } from "./Tilt";
+import { RolePoints } from "./RolePoints";
 
 export function Experience() {
   const teachPhoto = asset("/images/me/leadership.jpg", "");
@@ -28,14 +29,7 @@ export function Experience() {
                     </span>
                   </div>
                   <p className="text-sm text-dim">{r.org}</p>
-                  <ul className="mt-3 hidden space-y-1.5 sm:block">
-                    {r.points.map((pt) => (
-                      <li key={pt} className="flex gap-2.5 text-[15px] leading-relaxed">
-                        <span aria-hidden className="mt-[10px] size-1 shrink-0 rounded-full bg-blue" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+                  <RolePoints points={r.points} />
                 </li>
               ))}
             </ol>
@@ -62,7 +56,7 @@ export function Experience() {
                     <CertLogo brand={c.brand} />
                     <span className="min-w-0">
                       <span className="block font-semibold leading-snug">{c.name}</span>
-                      <span className="text-sm text-dim">{c.issuer} · {c.issued}{c.expires ? ` – ${c.expires}` : ""}</span>
+                      <span className="text-sm text-dim">{c.issuer}</span>
                     </span>
                   </>
                 );

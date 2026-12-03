@@ -1,22 +1,8 @@
-import { BookOpen, Mountain, Coffee, Plane, Clapperboard, Languages } from "lucide-react";
-import { interests } from "@/content/life";
 import { photosIn } from "@/lib/photos";
-import { profile } from "@/content/profile";
-import { PhotoWall } from "./PhotoWall";
-
-function TennisBall({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      <circle cx="12" cy="12" r="9" /><path d="M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13" />
-    </svg>
-  );
-}
-const ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  books: BookOpen, tennis: TennisBall, hiking: Mountain, cafes: Coffee, travel: Plane, films: Clapperboard,
-};
+import { PhotoColumns } from "./PhotoColumns";
 
 export function Life() {
-  const photos = photosIn("life").slice(0, 16);
+  const photos = photosIn("life").slice(0, 24).map((p) => ({ src: p.src, alt: p.caption || "Photo of Shazan" }));
   return (
     <section id="life" className="section" aria-labelledby="life-title">
       <div className="wrap">
@@ -25,21 +11,10 @@ export function Life() {
             <p className="eyebrow">Life</p>
             <h2 id="life-title" className="h-section mt-3">Off the <span className="grad-text grad-aurora">clock.</span></h2>
           </div>
-          <ul className="flex flex-wrap gap-2">
-            {interests.map((it) => {
-              const Icon = ICON[it.key];
-              return <li key={it.key} className="chip !bg-card"><Icon className="size-4 text-ember" />{it.title}</li>;
-            })}
-          </ul>
+          <p className="lede">Tennis, the California coast, and a reading list that keeps growing.</p>
         </div>
 
-        {photos.length > 2 && (
-          <div className="reveal mt-8"><PhotoWall photos={photos} /></div>
-        )}
-
-        <p className="reveal mt-5 flex items-center gap-2 text-sm text-dim">
-          <Languages className="size-4" aria-hidden /> Speaks {profile.spoken.join(", ")}.
-        </p>
+        {photos.length > 2 && <div className="reveal mt-10"><PhotoColumns photos={photos} /></div>}
       </div>
     </section>
   );

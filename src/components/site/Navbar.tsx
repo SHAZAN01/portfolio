@@ -47,7 +47,7 @@ export function Navbar() {
     <header className="glass sticky top-0 z-50 border-b border-line">
       <div className="wrap flex h-14 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-          <span className="grad-ring !p-[2px]"><span className="relative block size-7 overflow-hidden rounded-full border-2 border-background"><Image src={profile.photo} alt="" fill sizes="28px" className="object-cover" /></span></span>
+          <span className="grad-ring !p-[2px]"><span className="relative block size-7 overflow-hidden rounded-full border-2 border-background"><Image src={profile.avatar} alt="" fill sizes="28px" className="object-cover" /></span></span>
           Shazan Ansar
         </Link>
 

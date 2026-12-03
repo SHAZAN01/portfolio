@@ -8,7 +8,7 @@ import { HeroPhotos } from "./HeroPhotos";
 export function Hero() {
   const shots = [
     { src: asset("/images/me/portrait.jpg", profile.photo), alt: "Portrait of Shazan Ansar Mohammed", position: "50% 25%" },
-    { src: asset("/images/me/hero-california.jpg", ""), alt: "Shazan Ansar Mohammed", position: "50% 30%" },
+    { src: asset("/images/me/hero-orange.jpg", ""), alt: "Shazan Ansar Mohammed outdoors", position: "50% 40%" },
   ].filter((s) => s.src);
   return (
     <section id="top" className="relative isolate overflow-hidden">
@@ -20,27 +20,12 @@ export function Hero() {
 
       <div className="wrap grid items-center gap-10 pb-8 pt-8 sm:pb-16 sm:pt-16 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-12 lg:gap-12 lg:py-16">
         <div className="order-2 lg:order-1 lg:col-span-7">
-          <p className="enter chip !bg-card/80 text-[13px] backdrop-blur" style={{ ["--d" as string]: "0ms" }}>
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-70 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-green" />
-            </span>
-            Graduate Researcher · AURELIS Lab
-          </p>
-
-          <h1 className="enter display mt-6 text-[clamp(2.7rem,6.2vw,5.2rem)]" style={{ ["--d" as string]: "80ms" }}>
+          <h1 className="enter display text-[clamp(2.7rem,6.2vw,5.2rem)]" style={{ ["--d" as string]: "60ms" }}>
             Shazan Ansar <span className="grad-text">Mohammed</span>
           </h1>
 
-          <p className="enter mt-5 text-[clamp(1.1rem,2vw,1.5rem)] font-semibold tracking-tight" style={{ ["--d" as string]: "150ms" }}>
-            <span className="whitespace-nowrap">{profile.roles[0]}</span>
-            {profile.roles.slice(1).map((r) => (
-              <span key={r}>{" "}<span className="whitespace-nowrap text-dim"><span aria-hidden className="mr-2 text-faint">/</span>{r}</span></span>
-            ))}
-          </p>
-
           {profile.headline && (
-            <p className="enter mt-6 max-w-[34ch] text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold leading-tight tracking-tight" style={{ ["--d" as string]: "220ms" }}>
+            <p className="enter mt-6 max-w-[30ch] text-[clamp(1.25rem,2.1vw,1.65rem)] font-semibold leading-snug tracking-tight" style={{ ["--d" as string]: "150ms" }}>
               {profile.headline}
             </p>
           )}

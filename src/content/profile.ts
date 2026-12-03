@@ -10,12 +10,12 @@ export const profile = {
   email: "shazanansar@gmail.com",
   resumeUrl: "/resume.pdf", // put your PDF at public/resume.pdf
   photo: "/images/profile.jpg",
+  avatar: "/images/me/avatar.jpg", // circle photo in the top bar and footer
   banner: "/images/banner.jpg", // public/images/banner.jpg (your LinkedIn banner)
   siteUrl: "https://shazan.dev",
 
-  roles: ["Data Scientist", "AI Architect", "Data Engineer"],
-  headline: "",
-  bio: "Data scientist and NLP researcher at the AURELIS Lab, CSUDH. Large-scale LLM evaluation for machine translation: retrieval, post-editing, and the statistics that separate real gains from noise. Published at RANLP 2025 and ICAI 2026.",
+  headline: "Language models, machine learning and the data systems behind them.",
+  bio: "From data pipelines and fine-tuning to retrieval, inference and the statistics that decide what ships. 87,000+ model outputs evaluated, two peer-reviewed papers (ICAI 2026, RANLP 2025), and an M.S. in Computer Science with a 4.0 GPA.",
 
   intro: [
     "Data scientist and data engineer working where pipelines, models, and language meet.",
@@ -57,7 +57,7 @@ export const profile = {
   education: {
     degree: "M.S. Computer Science",
     school: "California State University, Dominguez Hills",
-    period: "Aug 2024 – May 2027",
+    period: "2027",
     gpa: "4.0",
   },
 
